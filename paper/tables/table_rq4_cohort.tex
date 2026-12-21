@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Cohort construction for the ArchUnit adoption evaluation.}
+\label{tab:rq4_cohort}
+\small
+\setlength{\tabcolsep}{8pt}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\textbf{Set} & \textbf{Amount} & \textbf{Excluded} & \textbf{Exclusion reason} \\
+\midrule
+\rowcolor{rowband}
+Initial trajectory cohort & 317 & 2,105 of 2,422 &
+Fewer than 12 months of history before or after introduction \\
+Evaluable rules & 148 & 169 of 317 &
+No evaluable dependency or layering constraint \\
+\rowcolor{rowband}
+Complete trajectory & 141 & 7 of 148 &
+Missing a violation count at $t={-}1$, $t=0$, or $t=12$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

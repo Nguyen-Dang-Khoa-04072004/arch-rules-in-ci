@@ -1,0 +1,42 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar stacked,
+  width=\columnwidth,
+  height=5.8cm,
+  ymin=0, ymax=122,
+  ylabel={Share of parsed constructs (\%)},
+  symbolic x coords={ArchUnit,import-linter,dependency-cruiser},
+  xtick=data,
+  xticklabels={ArchUnit,{import-\\linter},{dependency-\\cruiser}},
+  xticklabel style={font=\footnotesize, align=center},
+  legend style={at={(0.5,1.02)}, anchor=south, legend columns=2, font=\footnotesize, draw=none},
+  bar width=22pt,
+  enlarge x limits=0.28,
+  tick label style={font=\footnotesize},
+  label style={font=\footnotesize},
+  grid=major,
+  major grid style={gray!25},
+]
+\addplot[fill=blue!70, draw=none] coordinates {
+  (ArchUnit,58.5) (import-linter,98.1) (dependency-cruiser,56.8)
+};
+\addplot[fill=orange!85, draw=none] coordinates {
+  (ArchUnit,3.1) (import-linter,1.9) (dependency-cruiser,43.2)
+};
+\addplot[fill=violet!75, draw=none] coordinates {
+  (ArchUnit,26.9) (import-linter,0.0) (dependency-cruiser,0.0)
+};
+\addplot[fill=teal!75, draw=none] coordinates {
+  (ArchUnit,11.5) (import-linter,0.0) (dependency-cruiser,0.0)
+};
+\legend{Dep.\ + layering, Cycle, Naming + annotation, Visibility + other}
+\node[font=\footnotesize, anchor=south, inner sep=1pt, yshift=2pt] at (axis cs:ArchUnit,100) {15{,}173};
+\node[font=\footnotesize, anchor=south, inner sep=1pt, yshift=2pt] at (axis cs:import-linter,100) {2{,}136};
+\node[font=\footnotesize, anchor=south, inner sep=1pt, yshift=2pt] at (axis cs:dependency-cruiser,100) {1{,}503};
+\end{axis}
+\end{tikzpicture}
+\caption{Parsed architecture-rule constructs by tool.}
+\label{fig:categories_by_tool}
+\end{figure}

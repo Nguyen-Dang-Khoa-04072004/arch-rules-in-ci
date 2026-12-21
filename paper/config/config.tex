@@ -1,0 +1,156 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[most]{tcolorbox}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{fontawesome5}
+\usepackage{pgfplots}
+\usepackage{float}
+
+\pgfplotsset{compat=1.18}
+
+\usetikzlibrary{arrows.meta,positioning,calc,shadows.blur,fit}
+
+\newtcolorbox{keyfinding}{
+  colback=gray!8,
+  colframe=black!50,
+  boxrule=0.5pt,
+  arc=1mm,
+  title={Key finding},
+  fonttitle=\bfseries\small,
+  left=2pt,
+  right=2pt,
+  top=2pt,
+  bottom=2pt,
+  before skip=6pt,
+  after skip=4pt
+}
+
+% Palette
+\definecolor{ink}{HTML}{10265A}
+\definecolor{subink}{HTML}{35649B}
+\definecolor{teal}{HTML}{00A99D}
+\definecolor{tealLine}{HTML}{45DCD4}
+\definecolor{tealBg}{HTML}{E7FAF7}
+\definecolor{purple}{HTML}{5140E8}
+\definecolor{purpleLine}{HTML}{B8AEFF}
+\definecolor{purpleBg}{HTML}{F0EDFF}
+\definecolor{orange}{HTML}{F19A00}
+\definecolor{orangeLine}{HTML}{FFD36C}
+\definecolor{orangeBg}{HTML}{FFF5DD}
+\definecolor{blue}{HTML}{168DE0}
+\definecolor{blueLine}{HTML}{8DDEFF}
+\definecolor{blueBg}{HTML}{E8F7FF}
+\definecolor{pink}{HTML}{F04C7B}
+\definecolor{pinkLine}{HTML}{FFB5CC}
+\definecolor{pinkBg}{HTML}{FFF0F5}
+\definecolor{red}{HTML}{F22F43}
+\definecolor{redBg}{HTML}{FFF1F2}
+\definecolor{paper}{HTML}{FCFDFE}
+\definecolor{rowband}{RGB}{242,242,242}
+\hypersetup{colorlinks=true,allcolors=black}
+
+
+% ==============================
+% Figure and Table Configuration
+% For two-column documents
+% ==============================
+
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{tabularx}
+
+% ---- Global caption style ----
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    skip=4pt
+}
+
+% ---- Figure configuration ----
+\captionsetup[figure]{
+    position=bottom,
+    justification=centering
+}
+
+% ---- Table configuration ----
+\captionsetup[table]{
+    position=top,
+    justification=centering
+}
+
+% Fixed float gaps. Stretchable gaps open large holes when a column is short.
+\setlength{\floatsep}{6pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{6pt}
+\setlength{\dblfloatsep}{8pt}
+\setlength{\dbltextfloatsep}{10pt}
+
+% ---- Single-column figure ----
+% Usage: \columnfigure{image path}{caption}{label}
+\newcommand{\columnfigure}[3]{%
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[
+            width=\columnwidth,
+            height=0.8\textheight,
+            keepaspectratio
+        ]{#1}
+        \caption{#2}
+        \label{#3}
+    \end{figure}
+}
+
+% ---- Single-column table ----
+% Usage: \columntable{caption}{label}{table content}
+\newcommand{\columntable}[3]{%
+    \begin{table}[htbp]
+        \centering
+        \caption{#1}
+        \label{#2}
+        \small
+        \begin{adjustbox}{max width=\columnwidth}
+            #3
+        \end{adjustbox}
+    \end{table}
+}
+
+% ---- Two-column-wide figure ----
+% Usage: \widefigure{image path}{caption}{label}
+\newcommand{\widefigure}[3]{%
+    \begin{figure*}[t]
+        \centering
+        \includegraphics[
+            width=\textwidth,
+            keepaspectratio
+        ]{#1}
+        \caption{#2}
+        \label{#3}
+    \end{figure*}
+}
+
+% ---- Two-column-wide table ----
+% Usage: \widetable{caption}{label}{table content}
+\newcommand{\widetable}[3]{%
+    \begin{table*}[t]
+        \centering
+        \caption{#1}
+        \label{#2}
+        \small
+        \begin{adjustbox}{max width=\textwidth}
+            #3
+        \end{adjustbox}
+    \end{table*}
+}

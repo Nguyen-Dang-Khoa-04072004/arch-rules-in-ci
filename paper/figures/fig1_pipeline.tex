@@ -1,0 +1,182 @@
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  font=\sffamily,
+  >={Stealth[length=3.4mm,width=2.6mm]},
+  panel/.style n args={2}{rounded corners=3.5mm, line width=0.8pt, draw=#1, fill=#2, outer sep=0pt},
+  card/.style={rounded corners=2.6mm, line width=0.6pt, draw=#1, fill=white, outer sep=0pt},
+  head/.style={font=\sffamily\bfseries\fontsize{12.5}{14}\selectfont,text=ink,anchor=west},
+  sub/.style={font=\sffamily\fontsize{10.5}{12.5}\selectfont,text=subink!55,anchor=west},
+  section/.style={font=\sffamily\bfseries\fontsize{9}{10}\selectfont,anchor=west},
+  bigtitle/.style={font=\sffamily\bfseries\fontsize{15.5}{17}\selectfont,text=ink,anchor=west},
+  iconbox/.style={rounded corners=2.2mm,minimum width=0.92cm,minimum height=0.92cm,inner sep=0pt,outer sep=0pt},
+  flow/.style={-{Stealth[length=3.2mm,width=2.5mm]},line width=1.55pt},
+  thickflow/.style={-{Stealth[length=3.8mm,width=2.9mm]},line width=1.95pt}
+]
+% Canvas hugs the panels so the scaled figure is not wider than the artwork
+\fill[paper] (-0.22,0.18) rectangle (27.42,17.82);
+
+% ===== 01 Discovery panel =====
+\node[panel={tealLine}{tealBg},minimum width=16.9cm,minimum height=6.45cm,anchor=north west] (discover) at (0,17.6) {};
+% header badge and title
+\fill[teal] (1.02,16.45) circle (0.62);
+\node[white,font=\bfseries\fontsize{16}{16}\selectfont] at (1.02,16.45) {01};
+\node[section,text=teal] at (2.05,16.98) {\textls[150]{DISCOVER}};
+\node[bigtitle] at (2.05,16.48) {Repository discovery \& screening};
+
+% Source discovery card
+\node[card={tealLine},minimum width=8.35cm,minimum height=1.9cm,anchor=north west] (source) at (0.4,15.25) {};
+\node[iconbox,fill=teal!14] at (1.35,14.3) {};
+\node[text=teal!70!black,font=\fontsize{21}{21}\selectfont] at (1.35,14.3) {\faSearch};
+\node[head] at (2.45,14.62) {Source discovery};
+\node[sub] at (2.45,14.12) {15,542 repository hits};
+
+% Eligibility card
+\node[card={tealLine},minimum width=6.45cm,minimum height=1.9cm,anchor=north west] (elig) at (9.75,15.25) {};
+\node[iconbox,fill=teal!14] at (10.7,14.3) {};
+\node[text=teal!75!black,font=\fontsize{21}{21}\selectfont] at (10.7,14.3) {\faFilter};
+\node[head] at (11.8,14.62) {Eligibility screening};
+\node[sub] at (11.8,14.12) {4,321 repo.--tool rows};
+
+\draw[thickflow,teal!80!black] (source.east) -- (elig.west);
+
+% Out of scope
+\node[card={red},fill=redBg,minimum width=5.75cm,minimum height=1.35cm,anchor=north west] (scope) at (10.45,12.7) {};
+\node[iconbox,fill=red!12,minimum width=0.82cm,minimum height=0.82cm] at (11.2,12.02) {};
+\node[text=red,font=\fontsize{16}{16}\selectfont] at (11.2,12.02) {\faMinusCircle};
+\node[font=\sffamily\bfseries\fontsize{10.5}{12.5}\selectfont,text=red!85!black,anchor=west] at (12.0,12.28) {Out of scope};
+\node[sub] at (12.0,11.68) {10,799 hits};
+\draw[flow,red] (elig.south) -- (elig.south |- scope.north);
+%\node[font=\sffamily\bfseries\fontsize{10.5}{12.5}\selectfont,text=subink!75,anchor=east] at (16.05,12.28) {10,799};
+
+% ===== 03 Structure panel =====
+\node[panel={purpleLine}{purpleBg},minimum width=9.15cm,minimum height=8.05cm,anchor=north west] (structure) at (17.55,17.6) {};
+\fill[purple] (18.45,16.45) circle (0.62);
+\node[white,font=\bfseries\fontsize{16}{16}\selectfont] at (18.45,16.45) {03};
+\node[section,text=purple] at (19.45,16.98) {\textls[150]{EXTRACT}};
+\node[bigtitle] at (19.45,16.48) {Rule extraction};
+\node[bigtitle] at (19.45,15.94) {and classification};
+
+% Structure cards
+\node[card={purpleLine},minimum width=7.45cm,minimum height=1.52cm,anchor=north west] (extract) at (17.9,15.55) {};
+\node[iconbox,fill=purple!11,minimum width=1.0cm,minimum height=1.0cm] at (18.85,14.79) {};
+\node[text=purple,font=\fontsize{20}{20}\selectfont] at (18.85,14.79) {\faFile*[regular]};
+\node[head] at (19.85,15.02) {Rule extraction};
+\node[sub] at (19.85,14.54) {11,098 rule files};
+
+\node[card={purpleLine},minimum width=7.45cm,minimum height=1.52cm,anchor=north west] (normalize) at (17.9,13.42) {};
+\node[iconbox,fill=purple!11,minimum width=1.0cm,minimum height=1.0cm] at (18.85,12.66) {};
+\node[text=purple,font=\fontsize{20}{20}\selectfont] at (18.85,12.66) {\faFilter};
+\node[head] at (19.85,12.89) {Normalization};
+\node[sub] at (19.85,12.41) {Common construct schema};
+
+\node[card={purpleLine},minimum width=7.45cm,minimum height=1.52cm,anchor=north west] (taxonomy) at (17.9,11.29) {};
+\node[iconbox,fill=purple!11,minimum width=1.0cm,minimum height=1.0cm] at (18.85,10.53) {};
+\node[text=purple,font=\fontsize{20}{20}\selectfont] at (18.85,10.53) {\faSitemap};
+\node[head] at (19.85,10.76) {Classification};
+\node[sub] at (19.85,10.28) {21,713 constructs};
+
+\draw[flow,blue!75!black] (extract.south) -- (normalize.north);
+\draw[flow,blue!75!black] (normalize.south) -- (taxonomy.north);
+
+% ===== Lower panels =====
+% 02 workflow integration
+\node[panel={orangeLine}{orangeBg},minimum width=8.35cm,minimum height=8.25cm,anchor=north west] (workflow) at (0,8.65) {};
+\fill[orange] (1.05,7.65) circle (0.62);
+\node[white,font=\bfseries\fontsize{16}{16}\selectfont] at (1.05,7.65) {02};
+\node[section,text=orange!85!black] at (2.05,8.05) {\textls[150]{DETECT}};
+\node[bigtitle] at (2.05,7.58) {CI workflow};
+\node[bigtitle] at (2.05,7.04) {detection};
+
+\node[card={orangeLine},minimum width=7.55cm,minimum height=1.65cm,anchor=north west] (wfscan) at (0.4,6.65) {};
+\node[iconbox,fill=orange!15] at (1.35,5.83) {};
+\node[text=orange!90!black,font=\fontsize{20}{20}\selectfont] at (1.35,5.83) {\faCogs};
+\node[head] at (2.45,6.08) {Workflow scan};
+\node[sub] at (2.45,5.62) {GitHub Actions YAML};
+
+\node[card={orangeLine},minimum width=7.55cm,minimum height=1.65cm,anchor=north west] (cmd) at (0.4,4.4) {};
+\node[iconbox,fill=orange!15] at (1.35,3.58) {};
+\node[text=orange!90!black,font=\fontsize{20}{20}\selectfont] at (1.35,3.58) {\faTerminal};
+\node[head] at (2.45,3.83) {Command matching};
+\node[sub] at (2.45,3.37) {Tool-specific patterns};
+
+\node[card={orangeLine},minimum width=7.55cm,minimum height=1.65cm,anchor=north west] (cishare) at (0.4,2.15) {};
+\node[iconbox,fill=orange!15] at (1.35,1.33) {};
+\node[text=orange!90!black,font=\fontsize{20}{20}\selectfont] at (1.35,1.33) {\faChartBar};
+\node[head] at (2.45,1.58) {CI share};
+\node[sub] at (2.45,1.12) {Bootstrap 95\% CI};
+
+\draw[flow,orange!90!black] (wfscan.south) -- (cmd.north);
+\draw[flow,orange!90!black] (cmd.south) -- (cishare.north);
+
+% 04 reconstruction
+\node[panel={blueLine}{blueBg},minimum width=8.35cm,minimum height=8.25cm,anchor=north west] (history) at (9.40,8.65) {};
+\fill[blue] (10.40,7.65) circle (0.62);
+\node[white,font=\bfseries\fontsize{16}{16}\selectfont] at (10.40,7.65) {04};
+\node[section,text=blue] at (11.40,8.05) {\textls[150]{RECONSTRUCT}};
+\node[bigtitle] at (11.40,7.58) {Rule history};
+\node[bigtitle] at (11.40,7.04) {reconstruction};
+
+\node[card={blueLine},minimum width=7.55cm,minimum height=1.65cm,anchor=north west] (replay) at (9.80,6.65) {};
+\node[iconbox,fill=blue!14] at (10.75,5.83) {};
+\node[text=blue!75!black,font=\fontsize{20}{20}\selectfont] at (10.75,5.83) {\faHistory};
+\node[head] at (11.85,6.08) {Git history replay};
+\node[sub] at (11.85,5.62) {git log -p per file};
+
+\node[card={blueLine},minimum width=7.55cm,minimum height=1.65cm,anchor=north west] (classification) at (9.80,4.4) {};
+\node[iconbox,fill=blue!14] at (10.75,3.58) {};
+\node[text=blue!75!black,font=\fontsize{20}{20}\selectfont] at (10.75,3.58) {\faThLarge};
+\node[head] at (11.85,3.83) {Edit classification};
+\node[sub] at (11.85,3.37) {86,339 edits};
+
+\node[card={blueLine},minimum width=7.55cm,minimum height=1.65cm,anchor=north west] (survival) at (9.80,2.15) {};
+\node[iconbox,fill=blue!14] at (10.75,1.33) {};
+\node[text=blue!75!black,font=\fontsize{20}{20}\selectfont] at (10.75,1.33) {\faChartLine};
+\node[head] at (11.85,1.58) {Rule rot survival};
+\node[sub] at (11.85,1.12) {Kaplan--Meier, 24 months};
+
+\draw[flow,blue!85!black] (replay.south) -- (classification.north);
+\draw[flow,blue!85!black] (classification.south) -- (survival.north);
+
+% 05 evaluation
+\node[panel={pinkLine}{pinkBg},minimum width=8.35cm,minimum height=8.25cm,anchor=north west] (evaluation) at (18.80,8.65) {};
+\fill[pink] (19.80,7.65) circle (0.62);
+\node[white,font=\bfseries\fontsize{16}{16}\selectfont] at (19.80,7.65) {05};
+\node[section,text=pink] at (20.80,8.05) {\textls[150]{EVALUATE}};
+\node[bigtitle] at (20.80,7.58) {ArchUnit adoption};
+\node[bigtitle] at (20.80,7.04) {evaluation};
+
+\node[card={pinkLine},minimum width=7.55cm,minimum height=1.65cm,anchor=north west] (adoption) at (19.20,6.65) {};
+\node[iconbox,fill=pink!13] at (20.15,5.83) {};
+\node[text=pink,font=\fontsize{20}{20}\selectfont] at (20.15,5.83) {\faCodeBranch};
+\node[head] at (21.25,6.08) {ArchUnit subset};
+\node[sub] at (21.25,5.62) {2,422 repositories};
+
+\node[card={pinkLine},minimum width=7.55cm,minimum height=1.65cm,anchor=north west] (eligibility) at (19.20,4.4) {};
+\node[iconbox,fill=pink!13] at (20.15,3.58) {};
+\node[text=pink,font=\fontsize{20}{20}\selectfont] at (20.15,3.58) {\faCalendarCheck};
+\node[head] at (21.25,3.83) {12-month window};
+\node[sub] at (21.25,3.37) {317 repositories};
+
+\node[card={pinkLine},minimum width=7.55cm,minimum height=1.65cm,anchor=north west] (trend) at (19.20,2.15) {};
+\node[iconbox,fill=pink!13] at (20.15,1.33) {};
+\node[text=pink,font=\fontsize{20}{20}\selectfont] at (20.15,1.33) {\faChartLine};
+\node[head] at (21.25,1.58) {Three snapshots};
+\node[sub] at (21.25,1.12) {141 repositories};
+
+\draw[flow,pink] (adoption.south) -- (eligibility.north);
+\draw[flow,pink] (eligibility.south) -- (trend.north);
+
+% The corpus feeds CI detection and rule extraction. History follows extraction, and adoption follows history.
+\draw[thickflow,teal!85!black] (discover.south -| workflow.north) -- (workflow.north);
+\draw[thickflow,blue!75!black] ($(discover.north east)+(0,-1.05)$) -- ($(structure.north west)+(0,-1.05)$);
+\draw[thickflow,purple!75!black] ([xshift=0.6cm]structure.south west) -- ++(0,-0.28) -| (history.north);
+\draw[thickflow,blue!75!black] ($(history.north east)+(0,-1.85)$) -- ($(evaluation.north west)+(0,-1.85)$);
+
+\end{tikzpicture}%
+}
+\caption{Study pipeline.}
+\label{fig:study-pipeline}
+\end{figure*}
